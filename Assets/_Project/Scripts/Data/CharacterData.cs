@@ -43,6 +43,7 @@ public class CharacterData : ScriptableObject
     public float maxMana = 100f;
     public float baseMoveSpeed = 5f;
     public float baseMagnetRadius = 1.5f;
+    public float baseAggro = 0f;                     // Mặc định 0. Hệ thống tự tìm mục tiêu ưu tiên aggro cao nhất, rồi gần nhất
 
     public ElementResistances elementResist = new ElementResistances();
 

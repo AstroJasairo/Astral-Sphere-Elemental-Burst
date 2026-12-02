@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 // Dữ liệu một map. Tạo bằng: Assets > Create > Astral Sphere > Map Data
 [CreateAssetMenu(menuName = "Astral Sphere/Map Data")]
@@ -13,6 +14,8 @@ public class MapData : ScriptableObject
     [Header("Cấu hình trận đấu của map")]
     public StageData stage;                    // Bảng spawn, độ khó theo thời gian, thời điểm BOSS
     public EnemyData boss;                     // BOSS của map (ThunderBirdData, LordOfTheWolfData...)
+    [Tooltip("Các BOSS thêm. Phải hạ TẤT CẢ (kể cả BOSS chính) mới thắng")]
+    public List<BossSpawnEntry> extraBosses = new List<BossSpawnEntry>();
     public bool overrideBackground = false;    // Bật để map này đổi nền (tắt thì giữ nền của scene)
     public Sprite gameBackground;              // Hình nền (tùy chọn, dùng khi nền là một SpriteRenderer)
     public Color backgroundColor = Color.white;
@@ -46,4 +49,13 @@ public class MapData : ScriptableObject
         tileWorldSize = Mathf.Max(0f, tileWorldSize);
         boundsBorderWidth = Mathf.Max(0f, boundsBorderWidth);
     }
+}
+
+// Một BOSS thêm vào màn (ngoài BOSS chính)
+[System.Serializable]
+public class BossSpawnEntry
+{
+    public EnemyData boss;
+    [Tooltip("Số giây sau thời điểm BOSS của màn thì BOSS này xuất hiện (0 = cùng lúc)")]
+    [Min(0f)] public float delay = 0f;
 }

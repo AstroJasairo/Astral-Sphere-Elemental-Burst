@@ -63,74 +63,133 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  defMultiplier:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 30
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  roster:
+  - enemy: {fileID: 11400000, guid: 0146f37152feb884e9774be665c46032, type: 2}
+    everyNthWave: 1
+  - enemy: {fileID: 11400000, guid: 3f539df476ca5384bad3571a53d54163, type: 2}
+    everyNthWave: 1
+  - enemy: {fileID: 11400000, guid: 0432eb45cb83f574ca424aa2245aa8cf, type: 2}
+    everyNthWave: 1
+  - enemy: {fileID: 11400000, guid: eb3b99009cc87024aa45893900cfb05d, type: 2}
+    everyNthWave: 1
+  - enemy: {fileID: 11400000, guid: 223e6d1a2e626a2459f5ff4806157faa, type: 2}
+    everyNthWave: 1
   phases:
   - startTime: 15
+    counts: 0300000000000000000000000000000000000000
+    extra: []
     melee: 3
     ranged: 0
     tank: 0
     mage: 0
     assassin: 0
   - startTime: 180
+    counts: 0300000003000000000000000000000000000000
+    extra: []
     melee: 3
     ranged: 3
     tank: 0
     mage: 0
     assassin: 0
   - startTime: 300
+    counts: 0400000003000000010000000000000000000000
+    extra: []
     melee: 4
     ranged: 3
     tank: 1
     mage: 0
     assassin: 0
   - startTime: 480
+    counts: 0400000004000000020000000000000000000000
+    extra: []
     melee: 4
     ranged: 4
     tank: 2
     mage: 0
     assassin: 0
   - startTime: 600
+    counts: 0400000004000000020000000200000000000000
+    extra: []
     melee: 4
     ranged: 4
     tank: 2
     mage: 2
     assassin: 0
   - startTime: 900
+    counts: 0500000004000000020000000200000001000000
+    extra: []
     melee: 5
     ranged: 4
     tank: 2
     mage: 2
     assassin: 1
   - startTime: 1080
+    counts: 0500000004000000030000000300000001000000
+    extra: []
     melee: 5
     ranged: 4
     tank: 3
     mage: 3
     assassin: 1
   - startTime: 1200
+    counts: 0500000004000000050000000300000002000000
+    extra: []
     melee: 5
     ranged: 4
     tank: 5
     mage: 3
     assassin: 2
   - startTime: 1380
+    counts: 0500000005000000050000000400000003000000
+    extra: []
     melee: 5
     ranged: 5
     tank: 5
     mage: 4
     assassin: 3
   - startTime: 1500
+    counts: 0500000005000000050000000500000004000000
+    extra: []
     melee: 5
     ranged: 5
     tank: 5
     mage: 5
     assassin: 4
   - startTime: 1680
+    counts: 0500000005000000050000000500000005000000
+    extra: []
     melee: 5
     ranged: 5
     tank: 5
     mage: 5
     assassin: 5
   - startTime: 1800
+    counts: 0500000005000000050000000500000005000000
+    extra: []
     melee: 5
     ranged: 5
     tank: 5

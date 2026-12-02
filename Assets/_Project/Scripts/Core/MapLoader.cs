@@ -38,7 +38,7 @@ public class MapLoader : MonoBehaviour
 
         // ---- Cấu hình trận ----
         if (map.stage != null) enemySpawner.SetStage(map.stage);
-        bossSpawner.Configure(map.stage, map.boss);
+        bossSpawner.Configure(map.stage, map.boss, map.extraBosses);
 
         if (map.layoutPrefab != null) Instantiate(map.layoutPrefab);      // Bố cục riêng của map (tường, vật cản...)
 

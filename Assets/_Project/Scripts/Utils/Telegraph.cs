@@ -95,11 +95,27 @@ public abstract class Telegraph : MonoBehaviour
         finished = true;
         active.Remove(this);
 
-        if (DamageOnFinish && damage > 0f && playerStats != null && IsPlayerInside(playerTransform.position))
+        if (DamageOnFinish && damage > 0f)
         {
-            playerStats.TakeDamage(damage, Element, Kind);
-            HitEffect.ApplyAll(Effects, playerStats);
+            if (playerStats != null && IsPlayerInside(playerTransform.position))
+            {
+                playerStats.TakeDamage(damage, Element, Kind);
+                HitEffect.ApplyAll(Effects, playerStats);
+            }
+
+            // Đồng minh và cột trong vùng cũng nhận sát thương. Duyệt bản sao vì đồng minh chết sẽ tự gỡ khỏi tập gốc
+            if (EnemyBase.Allies.Count > 0)
+            {
+                List<EnemyBase> allies = EnemyBase.SnapshotAllies();
+                for (int i = 0; i < allies.Count; i++)
+                {
+                    EnemyBase ally = allies[i];
+                    if (ally.IsAlive && IsPlayerInside(ally.transform.position))
+                        ally.ReceiveHit(damage, Element, Kind);
+                }
+            }
         }
+
         AudioManager.Play(triggerCue);
         onTriggered?.Invoke(this);                              // BOSS làm hiệu ứng (sét đánh, lao tới...)
         PoolManager.Instance.Release(gameObject);

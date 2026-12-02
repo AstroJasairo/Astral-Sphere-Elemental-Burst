@@ -1,32 +1,40 @@
 using UnityEngine;
 
-// Tìm kẻ địch gần nhất. Dùng bộ đệm tĩnh nên KHÔNG sinh rác mỗi lần gọi.
+// Tìm kẻ địch. Dùng bộ đệm tĩnh nên KHÔNG sinh rác mỗi lần gọi.
 public static class TargetFinder
 {
-    private static readonly Collider2D[] buffer = new Collider2D[64];
+    private static readonly Collider2D[] buffer = new Collider2D[128];   // DÙNG CHUNG: đọc kết quả NGAY, không giữ, không gọi lồng khi đang duyệt
     private static ContactFilter2D filter;
+
     public static Collider2D[] Results => buffer;
 
+    // Mục tiêu có aggro cao nhất trong tầm, bằng nhau thì gần nhất.
+    // Cả trận không ai có aggro khác 0 thì chỉ còn là "gần nhất" như trước (không gọi thêm TryGetComponent nào)
     public static Transform FindNearest(Vector2 origin, float range, LayerMask mask)
     {
-        filter.SetLayerMask(mask);
-        filter.useTriggers = true;   // QUAN TRỌNG: collider quái là Trigger, mặc định bộ lọc sẽ bỏ qua chúng
+        int count = FindAll(origin, range, mask);
+        bool useAggro = AggroRegistry.AnyNonZero;
 
-        int count = Physics2D.OverlapCircle(origin, range, filter, buffer);
-
-        Transform nearest = null;
+        Transform best = null;
+        float bestAggro = float.MinValue;
         float bestSqr = float.MaxValue;
+
         for (int i = 0; i < count; i++)
         {
             // So sánh bình phương khoảng cách để tránh phép căn bậc hai (nhanh hơn)
             float sqr = ((Vector2)buffer[i].transform.position - origin).sqrMagnitude;
-            if (sqr < bestSqr)
+
+            float aggro = 0f;
+            if (useAggro && buffer[i].TryGetComponent(out IAggroTarget target)) aggro = target.Aggro;
+
+            if (aggro > bestAggro || (Mathf.Approximately(aggro, bestAggro) && sqr < bestSqr))
             {
+                bestAggro = aggro;
                 bestSqr = sqr;
-                nearest = buffer[i].transform;
+                best = buffer[i].transform;
             }
         }
-        return nearest;
+        return best;
     }
 
     // Tìm mọi collider trong một hình chữ nhật xoay góc angleDeg. Kết quả nằm trong Results.
@@ -41,7 +49,7 @@ public static class TargetFinder
     public static int FindAll(Vector2 origin, float radius, LayerMask mask)
     {
         filter.SetLayerMask(mask);
-        filter.useTriggers = true;   // Collider quái là Trigger
+        filter.useTriggers = true;           // Collider quái là Trigger
         return Physics2D.OverlapCircle(origin, radius, filter, buffer);
     }
 }

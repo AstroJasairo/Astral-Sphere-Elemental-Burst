@@ -96,6 +96,8 @@ public class SaveData
     public float sfxVolume = 1f;
     public float uiVolume = 1f;
 
+    public bool showJoystick = true;                 // Hiện vòng joystick. Tắt: joystick vẫn hoạt động nhưng không vẽ
+
     public CharacterProgress GetOrCreateCharacter(string id)
     {
         foreach (CharacterProgress c in characters)

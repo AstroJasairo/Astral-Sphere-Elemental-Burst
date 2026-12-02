@@ -15,7 +15,7 @@ MonoBehaviour:
   id: saria_laurent
   characterName: Saria Laurent
   icon: {fileID: 0}
-  primaryColor: {r: 1, g: 0.75, b: 0.1, a: 1}
+  primaryColor: {r: 0.78431374, g: 0.9411765, b: 0.78431374, a: 1}
   secondaryColor: {r: 1, g: 1, b: 1, a: 1}
   baseMaxHp: 100
   baseAtk: 1

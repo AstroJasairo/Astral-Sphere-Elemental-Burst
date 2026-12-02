@@ -5,6 +5,9 @@ using UnityEngine;
 // Miễn nhiễm sát thương CHỈ chặn Normal. Phần lớn sát thương trong game là Normal.
 public enum DamageKind { Normal, Mechanic }
 
+// Phe của một đơn vị. Người chơi và đồng minh thuộc phe Player.
+public enum Faction { Player, Enemy }
+
 // Cờ miễn nhiễm (chọn nhiều trong Inspector)
 [Flags]
 public enum ImmunityFlags

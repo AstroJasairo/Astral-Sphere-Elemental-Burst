@@ -9,6 +9,10 @@ public interface ISkillOwner
     HealthSystem Health { get; }
     DamageReductionSet Reductions { get; }
 
+    // Aggro hiện tại và đặt aggro cộng thêm theo nguồn khóa (passive Nổi bật dùng ở 14C). Value = 0 hoặc Remove để gỡ
+    float Aggro { get; }
+    void SetAggroBonus(object source, float value);
+
     // Phát sau MỖI đòn của chủ sở hữu trúng một mục tiêu (kể cả đòn không gây sát thương).
     // Tham số: máu của mục tiêu và bậc của mục tiêu (người chơi tính là Normal). Đoạt mệnh nghe sự kiện này.
     event Action<HealthSystem, EnemyTier> OnHitTarget;

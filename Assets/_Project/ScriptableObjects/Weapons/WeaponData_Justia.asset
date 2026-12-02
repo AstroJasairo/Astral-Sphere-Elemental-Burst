@@ -14,37 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Justia
   element: 0
+  isUnique: 1
+  weaponPrefab: {fileID: 8290351449667938078, guid: 9fb229d7b7bc3fd4f861e889e2805ddb, type: 3}
+  icon: {fileID: 0}
+  description: Slash toward enemies, dealing metal damage to all enemies hit
+  upgradeDescription: Increase the range of the slash
   baseDamage: 10
   cooldown: 1
   targetRange: 3
   projectilePrefab: {fileID: 0}
+  burstInterval: 0
   projectileSpeed: 0
   projectileLifetime: 0
   pierce: 0
   chainRange: 0
-  burstInterval: 0
   orbitSpeed: 0
   orbitRadius: 0
   hitInterval: 0
   beamLength: 0
-  isUnique: 1
   tickInterval: 0
   passiveSkills: []
   damageGrowthPerLevel: 0
-  icon: {fileID: 0}
-  description: Slash toward enemies, dealing metal damage to all enemies hit
-  upgradeDescription: Increase the range of the slash
-  weaponPrefab: {fileID: 8290351449667938078, guid: 9fb229d7b7bc3fd4f861e889e2805ddb, type: 3}
-  fireCue:
-    label: 
-    clips: []
-    volume: 1
-    pitchRange: {x: 0.95, y: 1.05}
-    minInterval: 0.05
-    category: 1
   levels:
   - baseDamage: 0
     cooldown: 0
+    targetRange: 0
     explosionRadius: 0
     innerRadius: 1
     radius: 2
@@ -54,10 +48,25 @@ MonoBehaviour:
     knockbackDistance: 0
     beamWidth: 0
     rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
     existDuration: 0
+    tickInterval: 0
     hitEffects: []
   - baseDamage: 0
     cooldown: 0
+    targetRange: 0
     explosionRadius: 0
     innerRadius: 0.9
     radius: 2.2
@@ -67,10 +76,25 @@ MonoBehaviour:
     knockbackDistance: 0
     beamWidth: 0
     rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
     existDuration: 0
+    tickInterval: 0
     hitEffects: []
   - baseDamage: 0
     cooldown: 0
+    targetRange: 0
     explosionRadius: 0
     innerRadius: 0.8
     radius: 2.4
@@ -80,10 +104,25 @@ MonoBehaviour:
     knockbackDistance: 0
     beamWidth: 0
     rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
     existDuration: 0
+    tickInterval: 0
     hitEffects: []
   - baseDamage: 0
     cooldown: 0
+    targetRange: 0
     explosionRadius: 0
     innerRadius: 0.7
     radius: 2.6
@@ -93,10 +132,25 @@ MonoBehaviour:
     knockbackDistance: 0
     beamWidth: 0
     rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
     existDuration: 0
+    tickInterval: 0
     hitEffects: []
   - baseDamage: 0
     cooldown: 0
+    targetRange: 0
     explosionRadius: 0
     innerRadius: 0.6
     radius: 2.8
@@ -106,5 +160,26 @@ MonoBehaviour:
     knockbackDistance: 0
     beamWidth: 0
     rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
     existDuration: 0
+    tickInterval: 0
     hitEffects: []
+  fireCue:
+    label: 
+    clips: []
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    minInterval: 0.05
+    category: 1

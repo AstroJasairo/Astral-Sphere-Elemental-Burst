@@ -16,11 +16,16 @@ public class VirtualJoystick : MonoBehaviour,
     public Vector2 Direction { get; private set; }
 
     private RectTransform area;  // Vùng nhận chạm (chính là object này)
+    private CanvasGroup backgroundGroup;             // Ẩn hình joystick mà vẫn giữ nó hoạt động
 
     private void Awake()
     {
         area = (RectTransform)transform;
         background.gameObject.SetActive(false); // Ẩn joystick lúc chưa chạm
+        backgroundGroup = background.GetComponent<CanvasGroup>();
+        if (backgroundGroup == null) backgroundGroup = background.gameObject.AddComponent<CanvasGroup>();
+        backgroundGroup.interactable = false;
+        backgroundGroup.blocksRaycasts = false;          // Hình joystick không chặn chạm (JoystickArea nhận sự kiện)
     }
 
     // Khi ngón tay chạm xuống màn hình
@@ -31,6 +36,7 @@ public class VirtualJoystick : MonoBehaviour,
             area, eventData.position, eventData.pressEventCamera, out Vector2 localPoint);
 
         background.anchoredPosition = localPoint;   // Đặt joystick tại điểm chạm
+        backgroundGroup.alpha = SaveSystem.Data.showJoystick ? 1f : 0f;     // Đọc cài đặt mỗi lần chạm
         background.gameObject.SetActive(true);
         OnDrag(eventData);                          // Cập nhật ngay, tránh giật khung đầu
     }

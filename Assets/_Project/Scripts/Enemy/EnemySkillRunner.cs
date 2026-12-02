@@ -13,12 +13,13 @@ public class EnemySkillRunner : MonoBehaviour
     private void Awake() { enemy = GetComponent<EnemyBase>(); }
 
     // EnemyBase.Init gọi mỗi lần lấy quái từ pool
-    public void Setup(EnemyData data)
+    public void Setup(EnemyData data, int levelOverride = 0)
     {
         Cleanup();
         if (enemy == null) enemy = GetComponent<EnemyBase>();
 
-        int level = GameDifficulty.Current;                    // Cấp kỹ năng theo độ khó (kẹp trong số cấp mỗi kỹ năng có)
+        // Cấp kỹ năng: đơn vị được triệu hồi dùng cấp của skill triệu hồi, còn lại theo độ khó của màn
+        int level = levelOverride > 0 ? levelOverride : GameDifficulty.Current;
 
         if (data.passiveModules != null)
         {

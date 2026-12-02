@@ -75,45 +75,60 @@ public class WeaponLevel
 [CreateAssetMenu(menuName = "Astral Sphere/Weapon Data")]
 public class WeaponData : ScriptableObject
 {
+    [Header("Information")]
     public string weaponName;
     public ElementType element;
+    [Tooltip("Vũ khí độc nhất: KHÔNG bao giờ xuất hiện như 'vũ khí mới' trong màn chọn nâng cấp")]
+    public bool isUnique = false;
 
-    [Header("Chiến đấu")]
+    [Header("Display")]
+    public GameObject weaponPrefab;                // Prefab chứa script vũ khí (ProjectileWeapon, AuraWeapon...)
+    public Sprite icon;
+    [TextArea] public string description;          // Mô tả khi nhận vũ khí mới
+    [TextArea] public string upgradeDescription;   // Mô tả khi nâng cấp
+
+    [Header("General")]
     public float baseDamage = 10f;
     public float cooldown = 1f;        // Giây giữa hai lần tấn công
     public float targetRange = 8f;     // Tầm tìm mục tiêu
 
-    [Header("Đạn (chỉ dùng cho vũ khí dạng Projectile)")]
+    [Header("Projectile")]
     public GameObject projectilePrefab;
+    public float burstInterval = 0f;         // Khoảng cách giữa hai viên trong một loạt (giây), Lớn hơn 0: bắn lần lượt từng viên; bằng 0: bắn cùng lúc, tỏa quạt
     public float projectileSpeed = 12f;
     public float projectileLifetime = 2f;
     public int pierce = 0;             // Số kẻ địch xuyên qua thêm (0 = trúng 1 là biến mất)
 
-    [Header("Chuỗi sét (chỉ dùng cho vũ khí dạng Chain)")]
+    [Header("Chain")]
     public float chainRange = 3f;           // Khoảng cách tối đa để tia sét nhảy sang kẻ địch kế tiếp
 
-    [Header("Bắn loạt (Kim loại). Lớn hơn 0: bắn lần lượt từng viên; bằng 0: bắn cùng lúc, tỏa quạt")]
-    public float burstInterval = 0f;         // Khoảng cách giữa hai viên trong một loạt (giây)
-
-    [Header("Quả cầu xoay (Linh hồn)")]
+    [Header("Orbit")]
     public float orbitSpeed = 150f;          // Độ mỗi giây
     public float orbitRadius = 2f;           // Khoảng cách quả cầu tới người chơi
     public float hitInterval = 0.5f;         // Mỗi kẻ địch chỉ chịu sát thương từ quả cầu tối đa một lần mỗi khoảng này
 
-    [Header("Tia (Ánh sáng, Mộc)")]
+    [Header("Area")]
     public float beamLength = 10f;           // Chiều dài tia
 
-    [Header("Đặc trưng và Clarius")]
-    [Tooltip("Vũ khí đặc trưng: KHÔNG bao giờ xuất hiện như 'vũ khí mới' trong màn chọn nâng cấp")]
-    public bool isUnique = false;
+    [Header("Special")]
     public float tickInterval = 0.5f;            // Clarius: khoảng cách giữa hai lần gây sát thương (n giây)
 
-    [Header("Passive đính kèm (cấp passive = cấp vũ khí; nhân vật mang vũ khí được hưởng)")]
+    [Header("Weapon passive")]
+    [Tooltip("Cấp passive = cấp vũ khí, nhân vật mang vũ khí được hưởng")]
     public List<PassiveSkillData> passiveSkills = new List<PassiveSkillData>();
 
-    [Header("Hỗ trợ cân bằng")]
+    [Header("Balance support")]
     [Tooltip("Dùng cho menu chuột phải 'Fill Damage Per Level': mỗi cấp tăng bao nhiêu so với Base Damage (0.2 = +20%)")]
     public float damageGrowthPerLevel = 0.2f;
+
+    [Header("Stats per Level")]
+    [Tooltip("Phần tử 0 = Lv1 ... phần tử 4 = Lv5")]
+    public WeaponLevel[] levels = new WeaponLevel[5];
+
+    [Header("Audio")]
+    public AudioCue fireCue = new AudioCue();         // Tiếng khi vũ khí tấn công
+
+    //========================================== METHODS ==========================================
 
     // Dòng mô tả passive ở một cấp, nối vào thẻ chọn nâng cấp
     public string DescribePassives(int level)
@@ -128,6 +143,8 @@ public class WeaponData : ScriptableObject
         }
         return sb.ToString();
     }
+
+    //========================================== CONTEXT MENU ==========================================
 
     // Chuột phải vào tiêu đề asset: điền sẵn sát thương của 5 cấp (Lv1 = Base Damage, mỗi cấp +damageGrowthPerLevel)
     [ContextMenu("Fill Damage Per Level")]
@@ -191,17 +208,4 @@ public class WeaponData : ScriptableObject
         UnityEditor.EditorUtility.SetDirty(this);
 #endif
     }
-
-    // Thêm vào class WeaponData (giữ nguyên các trường cũ)
-    [Header("Hiển thị và prefab")]
-    public Sprite icon;
-    [TextArea] public string description;          // Mô tả khi nhận vũ khí mới
-    [TextArea] public string upgradeDescription;   // Mô tả khi nâng cấp
-    public GameObject weaponPrefab;                // Prefab chứa script vũ khí (ProjectileWeapon, AuraWeapon...)
-
-    [Header("Âm thanh")]
-    public AudioCue fireCue = new AudioCue();         // Tiếng khi vũ khí tấn công
-
-    [Header("Thông số theo cấp: phần tử 0 = Lv1 ... phần tử 4 = Lv5")]
-    public WeaponLevel[] levels = new WeaponLevel[5];
 }

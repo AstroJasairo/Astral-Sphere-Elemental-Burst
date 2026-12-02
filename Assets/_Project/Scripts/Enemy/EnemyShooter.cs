@@ -21,13 +21,14 @@ public class EnemyShooter : MonoBehaviour
     private void Update()
     {
         EnemyData data = enemy.Data;
-        if (data == null || data.projectilePrefab == null || enemy.Target == null) return;
+        Transform target = enemy.Target;
+        if (data == null || data.projectilePrefab == null || target == null) return;
         if (enemy.IsStunned || enemy.IsDormant) return;        // Choáng hoặc Dormant: không bắn
 
-        timer += Time.deltaTime * enemy.AttackSpeedMultiplier;        // MỚI: Tê cóng làm hồi chiêu bắn dài ra
+        timer += Time.deltaTime * enemy.AttackSpeedMultiplier;        // Tê cóng làm hồi chiêu bắn dài ra
         if (timer < data.attackCooldown) return;
 
-        Vector2 toTarget = (Vector2)enemy.Target.position - (Vector2)transform.position;
+        Vector2 toTarget = (Vector2)target.position - (Vector2)transform.position;
 
         // Chưa vào tầm thì chờ: timer vẫn đầy nên sẽ bắn ngay khi vào tầm
         if (toTarget.sqrMagnitude > data.attackRange * data.attackRange) return;
@@ -35,6 +36,7 @@ public class EnemyShooter : MonoBehaviour
         timer = 0f;
         GameObject go = PoolManager.Instance.Get(data.projectilePrefab, transform.position, Quaternion.identity);
         go.GetComponent<EnemyProjectile>().Init(
-            enemy.Damage, data.damageElement, data.hitEffects, toTarget.normalized, data.projectileSpeed, data.projectileLifetime);
+            enemy.Damage, data.damageElement, data.hitEffects, toTarget.normalized,
+            data.projectileSpeed, data.projectileLifetime, enemy.Faction);        // MỚI: truyền phe
     }
 }

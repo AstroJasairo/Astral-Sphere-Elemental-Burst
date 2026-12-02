@@ -32,6 +32,7 @@ public abstract class BossBase : MonoBehaviour
         IsImmune = false;
         Health.Invulnerable = false;
         OnBegin();
+        BossTracker.Spawned(this);
         BossSpawned?.Invoke(this);
     }
 
@@ -40,10 +41,13 @@ public abstract class BossBase : MonoBehaviour
 
     private void HandleEnemyKilled(EnemyBase killed)
     {
-        if (killed != Enemy) return;            // Sự kiện này phát cho MỌI quái chết, chỉ quan tâm chính mình
+        if (killed != Enemy) return;                // Sự kiện này phát cho MỌI quái chết, chỉ quan tâm chính mình
 
-        Telegraph.CancelAll();                  // Xóa mọi vùng cảnh báo còn đang chạy
-        GameManager.Instance.TriggerVictory();  // Đánh bại BOSS = thắng màn
+        bool allDown = BossTracker.Died(this);
+        if (!allDown) return;                       // Còn BOSS khác: chưa thắng, vùng cảnh báo của BOSS khác vẫn chạy
+
+        Telegraph.CancelAll();                      // Hạ hết BOSS: xóa mọi vùng cảnh báo còn đang chạy
+        GameManager.Instance.TriggerVictory();
     }
 
     // Lớp con gọi để bật/tắt miễn nhiễm

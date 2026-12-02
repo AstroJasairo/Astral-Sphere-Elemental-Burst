@@ -3,7 +3,7 @@ using UnityEngine;
 using System;
 
 [RequireComponent(typeof(HealthSystem))]
-public class PlayerStats : MonoBehaviour, ISkillOwner
+public class PlayerStats : MonoBehaviour, ISkillOwner, IDamageTarget
 {
     [Header("Nhân vật (Chỉ dùng khi chạy thẳng scene Game để test)")]
     [SerializeField] private CharacterData character;      // Dự phòng khi chưa có MetaConfig
@@ -53,6 +53,17 @@ public class PlayerStats : MonoBehaviour, ISkillOwner
 
     public CharacterData Character => character;
     public Transform Transform => transform;                  // ISkillOwner
+
+    // ----- IAggroTarget / IDamageTarget -----
+    private readonly AggroSet aggro = new AggroSet();
+    public Faction Faction => Faction.Player;
+    public float Aggro => aggro.Total;
+    public bool IsAlive => !Health.IsDead;
+    public EnemyTier TargetTier => EnemyTier.Normal;                       // Người chơi tính là Normal trong bảng giao thức
+    public void SetAggroBonus(object source, float value) { aggro.Set(source, value); }
+    public void ReceiveHit(float amount, ElementType element, DamageKind kind) { TakeDamage(amount, element, kind); }
+
+    private void OnDestroy() { aggro.Clear(); }
 
     // ATK/tốc độ "cộng thêm" dạng phần trăm: gồm nâng cấp trong trận, AOA, thuốc, Huyết nộ, Brave
     public float AddedAtkPct => atkBonusPct + aoaAtkPct + Buffs.GetValue(BuffType.Rage)
@@ -246,6 +257,7 @@ public class PlayerStats : MonoBehaviour, ISkillOwner
         manaCostReductionPct = sheet.manaCostReduction;    // Nâng MP trong trận sẽ cộng dồn thêm vào đây
 
         BaseMaxMana = character.maxMana;
+        aggro.SetBase(character.baseAggro);
 
         // Kháng nguyên tố cơ bản = một nguồn giảm sát thương theo nguyên tố (cùng hệ thống với Kháng hỏa của skill)
         Reductions.Remove(this);

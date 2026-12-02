@@ -40,6 +40,18 @@ public class EnemyData : ScriptableObject
     [Tooltip("Tick nguyên tố nào thì quái miễn nhiễm hoàn toàn sát thương nguyên tố đó (Pure không bao giờ bị miễn nhiễm)")]
     public ElementMask elementImmunity = ElementMask.None;
 
+    [Header("Phe, aggro và đồng minh")]
+    [Tooltip("Aggro gốc. Hệ thống tự tìm mục tiêu chọn aggro cao nhất rồi gần nhất")]
+    public float baseAggro = 0f;
+    [Tooltip("Tầm nhìn: quái chỉ xét đồng minh/cột trong tầm này (đồng minh xét quái trong tầm này). 0 = vô hạn. Người chơi luôn là ứng viên")]
+    public float sightRange = 12f;
+    [Tooltip("Khi là ĐỒNG MINH và không có quái: đứng cách người chơi bao xa")]
+    public float followDistance = 2.5f;
+    [Tooltip("Thời gian tồn tại (giây). 0 = không giới hạn. Hết giờ thì biến mất, không tính là bị hạ gục")]
+    public float lifetime = 0f;
+    [Tooltip("Khi là ĐỒNG MINH: nhân sát thương với ATK của người chơi lúc triệu hồi")]
+    public bool scaleWithPlayerAtk = false;
+
     [Header("Phần thưởng")]
     public int scoreValue = 10;    // Điểm cộng khi tiêu diệt
     public float manaValue = 2f;   // Lượng mana nạp khi tiêu diệt quái này

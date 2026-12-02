@@ -19,6 +19,7 @@ MonoBehaviour:
   activeModules:
   - {fileID: 11400000, guid: c7c17cdf817405844aa486a94c9736d5, type: 2}
   - {fileID: 11400000, guid: c605907dfb0e20a4ea230c4c1f338088, type: 2}
+  - {fileID: 11400000, guid: 7ba808e0d926dee42815ddfdecfb03ab, type: 2}
   passiveModules: []
   damageElement: 2
   baseHp: 3000
