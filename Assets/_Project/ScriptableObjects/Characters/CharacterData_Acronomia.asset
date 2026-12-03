@@ -23,6 +23,7 @@ MonoBehaviour:
   maxMana: 100
   baseMoveSpeed: 3
   baseMagnetRadius: 1.5
+  baseAggro: 0
   elementResist:
     metal: 0
     fire: 0
@@ -199,4 +200,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 646752271fd343b47a5f3463b6aae91b, type: 2}
   - {fileID: 11400000, guid: 2cce5b0ec66178147aeaa3bb14ca916c, type: 2}
   - {fileID: 11400000, guid: e29fd78539e631844aa904dc4a993bee, type: 2}
-  activeSkill: {fileID: 11400000, guid: c768d0114e9d1e441b138904f9af42d0, type: 2}
+  activeSkill: {fileID: 11400000, guid: 308fb39fe66cdc444b06ca3a6f76874a, type: 2}

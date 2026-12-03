@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b72609fe1c4f3d4888266049640b76c, type: 3}
+  m_Name: Active_StonePillar
+  m_EditorClassIdentifier: Assembly-CSharp::SummonAlliesSkillData
+  id: acronomia_stone_pillar
+  skillName: "Nham tr\u1EE5"
+  icon: {fileID: 0}
+  description: 
+  upgradeCost: dc050000a00f000010270000a861000060ea0000
+  ignoresSilence: 0
+  ignoresStun: 0
+  cooldownStart: 0
+  duration:
+  - 0.01
+  - 0.01
+  - 0.01
+  - 0.01
+  - 0.01
+  cooldown:
+  - 60
+  - 55
+  - 50
+  - 45
+  - 40
+  showEffectIcon: 0
+  summons:
+  - enemy: {fileID: 11400000, guid: 86007f77f3be24547b4615f514a4e80a, type: 2}
+    count: 1
+    hpOverride: 0
+  range:
+  - 6
+  - 6
+  - 6
+  - 6
+  - 6
+  unitHp:
+  - 200
+  - 400
+  - 600
+  - 800
+  - 1000
+  maxAlive: 0100000001000000010000000100000001000000
+  unitLifetime:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  clusterRadius: 2.5
+  scatter: 0
+  fallbackDistance: 2
+  showZone: 0
+  castTime: 0.5
+  zoneRadius: 1

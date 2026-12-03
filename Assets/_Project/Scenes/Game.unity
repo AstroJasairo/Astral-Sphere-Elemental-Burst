@@ -7055,7 +7055,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd50f87248e150446aaf46d8d50f8cf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllyDebugSpawner
-  allyData: {fileID: 11400000, guid: 4a9cdcd795b033b4aab6a6f535d4f05f, type: 2}
+  allyData: {fileID: 11400000, guid: 86007f77f3be24547b4615f514a4e80a, type: 2}
+  faction: 0
+  skillLevel: 3
+  hpOverride: 600
   count: 1
   radius: 2
 --- !u!4 &1296145550
@@ -10267,6 +10270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   joystick: {fileID: 36625492}
+  bodyRadius: 0.3
 --- !u!114 &1761219960
 MonoBehaviour:
   m_ObjectHideFlags: 0

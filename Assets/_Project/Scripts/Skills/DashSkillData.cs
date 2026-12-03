@@ -44,12 +44,17 @@ public class DashSkillData : BossSkillData
 
 public class DashRuntime : BossSkillRuntime
 {
+    private const float BlockMargin = 0.15f;             // Chạm sát cột trong khoảng này là bị chặn
+    private const float BlockDamageInterval = 1f;        // Gây sát thương cho cột mỗi giây khi bị chặn
+
     private readonly DashSkillData.DashLevel level;
     private readonly Rigidbody2D rb;
     private readonly Action<Telegraph> warningEnded;
 
     private Vector2 direction;
     private float timeLeft;
+    private float speed;                                 // Tốc độ lao đã chốt lúc bắt đầu (Slow tính lúc đó)
+    private float blockTimer;
 
     public DashRuntime(EnemyBase enemy, DashSkillData.DashLevel level, DashSkillData data) : base(enemy, data)
     {
@@ -73,11 +78,41 @@ public class DashRuntime : BossSkillRuntime
                 break;
 
             case BossCastPhase.Executing:
-                timeLeft -= rawDt;                                    // Đang lao: không bị Tê cóng ảnh hưởng
-                rb.position = MapArea.Clamp(rb.position, 1f);         // Cú lao dừng ở mép biên, không bay ra ngoài
-                if (timeLeft <= 0f) EndDash();
+                TickDash(rawDt);
                 break;
         }                                                             // Warning: chờ telegraph gọi OnWarningEnded
+    }
+
+    // Đang lao: bị cột chặn thì đứng sát cột và gây sát thương cho cột mỗi giây (thời gian lao vẫn trôi).
+    // Cột vỡ mà còn thời gian thì lao tiếp.
+    private void TickDash(float rawDt)
+    {
+        timeLeft -= rawDt;                                            // Đang lao: không bị Tê cóng ảnh hưởng
+
+        EnemyBase blocker = ObstacleField.FindBlocking(rb.position, enemy.BodyRadius, BlockMargin);
+        if (blocker != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+
+            blockTimer -= rawDt;
+            if (blockTimer <= 0f)
+            {
+                blockTimer = BlockDamageInterval;
+
+                // Chỉ phá cột KHÁC PHE. Cột cùng phe chỉ chặn đường
+                if (blocker.Faction != enemy.Faction)
+                    blocker.ReceiveHit(enemy.Damage, enemy.Data.damageElement, enemy.ContactKind);
+            }
+        }
+        else
+        {
+            blockTimer = 0f;                                          // Vừa chạm cột lần sau thì gây sát thương ngay
+            rb.linearVelocity = direction * speed;                    // Không bị chặn (hoặc cột đã vỡ): lao tiếp
+        }
+
+        rb.position = MapArea.Clamp(rb.position, 1f);                 // Cú lao dừng ở mép biên, không bay ra ngoài
+
+        if (timeLeft <= 0f) EndDash();
     }
 
     private void BeginWarning()
@@ -86,14 +121,14 @@ public class DashRuntime : BossSkillRuntime
         enemy.OverrideMovement = true;                // Ngừng đuổi theo
         rb.linearVelocity = Vector2.zero;             // Đứng yên trong lúc gồng
 
-        // Khóa hướng lao tại thời điểm này: đường đỏ không đuổi theo người chơi
+        // Khóa hướng lao tại thời điểm này: đường đỏ không đuổi theo mục tiêu
         Vector2 origin = enemy.transform.position;
         Transform target = enemy.Target;
         Vector2 toTarget = target != null ? (Vector2)target.position - origin : Vector2.right;
         direction = toTarget.sqrMagnitude > 0.01f ? toTarget.normalized : Vector2.right;
         float facing = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        // damage = 0 vì sát thương do BOSS đâm vào người chơi (cơ chế "chạm" có sẵn của EnemyBase)
+        // damage = 0 vì sát thương do BOSS đâm vào mục tiêu (cơ chế "chạm" có sẵn của EnemyBase)
         TelegraphSpawner.Instance.SpawnBox(origin, facing, level.length, level.width,
                                            level.warning / enemy.AttackSpeedMultiplier,
                                            RectFill.ExpandSideways, 0f, warningEnded,
@@ -106,8 +141,9 @@ public class DashRuntime : BossSkillRuntime
         if (Phase != BossCastPhase.Warning) return;
 
         Phase = BossCastPhase.Executing;
-        float speed = Mathf.Max(0.1f, level.speed * enemy.SpeedMultiplier);   // Slow làm cú lao chậm đi (quãng đường không đổi)
+        speed = Mathf.Max(0.1f, level.speed * enemy.SpeedMultiplier);   // Slow làm cú lao chậm đi (quãng đường không đổi)
         timeLeft = level.length / speed;
+        blockTimer = 0f;
         rb.linearVelocity = direction * speed;
 
         enemy.ResetContactCooldown();                 // Đòn lao luôn gây sát thương nếu trúng, dù đang trong hồi chiêu chạm

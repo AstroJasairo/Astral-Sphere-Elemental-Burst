@@ -54,5 +54,8 @@ public abstract class ActiveSkillData : SkillDataBase
     public float GetDuration(int level) => Pick(duration, level);
     public float GetCooldown(int level) => Pick(cooldown, level);
 
+    [Tooltip("Tắt: không hiện icon hiệu lực (xanh dương) trên thanh buff. Dùng cho skill hiệu lực tức thì như triệu hồi")]
+    public bool showEffectIcon = true;
+
     public abstract ActiveSkillEffect CreateEffect(PlayerStats stats);
 }

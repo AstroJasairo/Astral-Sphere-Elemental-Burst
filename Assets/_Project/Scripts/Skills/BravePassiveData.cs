@@ -87,6 +87,7 @@ public class BravePassiveEffect : PassiveSkillEffect
 
         foreach (EnemyBase enemy in EnemyBase.Active)
         {
+            if (enemy.Data.solid) continue;
             if (((Vector2)enemy.transform.position - center).sqrMagnitude > sqr) continue;
             if (++count >= data.maxEnemies) break;
         }

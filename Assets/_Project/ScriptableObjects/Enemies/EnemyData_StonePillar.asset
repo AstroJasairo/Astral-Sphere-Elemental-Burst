@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c367df97c8d939a429750252bb98cbaf, type: 3}
+  m_Name: EnemyData_StonePillar
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Warrior
+  type: 0
+  tier: 0
+  prefab: {fileID: 8366031795934451168, guid: 9d4babbcb01a1be409a8e0dcbd54bd01, type: 3}
+  solid: 1
+  solidRadius: 0
+  activeModules: []
+  passiveModules:
+  - {fileID: 11400000, guid: 74f5582c128c3184db64e89a830c4cc3, type: 2}
+  damageElement: 0
+  baseHp: 200
+  baseDamage: 0
+  moveSpeed: 0
+  baseDef: 0
+  elementResist:
+    metal: 0
+    fire: 0
+    lightning: 0
+    wind: 0
+    soul: 0
+    light: 0
+    earth: 0
+    water: 0
+    plant: 0
+    dark: 0
+  elementImmunity: 0
+  baseAggro: 0
+  sightRange: 12
+  followDistance: 2.5
+  lifetime: 0
+  scaleWithPlayerAtk: 0
+  scoreValue: 0
+  manaValue: 0
+  attackRange: 0
+  attackCooldown: 2
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 6
+  projectileLifetime: 4
+  guaranteedDrops:
+  - pickup: {fileID: 11400000, guid: c04cfc89dbf2a344b8a18dc54c40fada, type: 2}
+    amount: 1
+    weight: 1
+  randomDropChance: 0.6
+  randomDrops:
+  - pickup: {fileID: 11400000, guid: bde1041f45b792847b84baea3b5bbb41, type: 2}
+    amount: 1
+    weight: 1
+  sharedDrops: {fileID: 11400000, guid: 9ca022523918b004cb2af03cda563da3, type: 2}
+  hitEffects:
+  - kind: 1
+    debuff: 0
+    value: 0
+    duration: 0
+    dot: {fileID: 11400000, guid: 5d504e2e483ab404185190d458c1436f, type: 2}
+  statusImmune: 0
+  isBoss: 0
+  bossMusic:
+    label: 
+    clips: []
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    minInterval: 0.05
+    category: 1

@@ -52,7 +52,14 @@ public class EnemyProjectile : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.TryGetComponent(out IDamageTarget victim)) return;
-        if (victim.Faction == faction || !victim.IsAlive) return;        // Cùng phe: bay qua
+        if (!victim.IsAlive) return;
+
+        if (victim.Faction == faction)
+        {
+            // Cùng phe: bay qua, trừ cột (vật cản) của chính phe mình thì chặn lại, không sát thương
+            if (victim is EnemyBase unit && unit.IsSolid) PoolManager.Instance.Release(gameObject);
+            return;
+        }
 
         victim.ReceiveHit(damage, element, DamageKind.Normal);
         if (victim is PlayerStats player) HitEffect.ApplyAll(effects, player);

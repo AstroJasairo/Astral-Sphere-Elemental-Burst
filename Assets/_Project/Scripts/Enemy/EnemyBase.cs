@@ -42,6 +42,12 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
     // Quái đã triệu hồi con này (null nếu sinh tự nhiên theo màn). Dùng để đếm số quái triệu hồi còn sống và không bị dịch chuyển
     public EnemyBase Summoner { get; set; }
 
+    // Nguồn triệu hồi không phải EnemyBase (skill của người chơi). Dùng để đếm và thay thế đơn vị đã gọi
+    public object SummonSource { get; set; }
+
+    // Đặt lại thời gian tồn tại sau Init (skill triệu hồi có thời gian riêng theo cấp). 0 = không giới hạn
+    public void SetLifetime(float seconds) { lifeLeft = seconds > 0f ? seconds : 0f; }
+
     // Loại sát thương của đòn CHẠM. BOSS đặt Mechanic khi một cơ chế dùng đòn chạm (reset mỗi lần Init)
     public DamageKind ContactKind { get; set; } = DamageKind.Normal;
 
@@ -121,6 +127,12 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
     private SpriteRenderer bodyRenderer;
     private Color normalColor = Color.white;
 
+    // ----- Vật cản (Cột đá) -----
+    public float BodyRadius { get; private set; } = 0.4f;                    // Bán kính thân (CircleCollider2D x scale), dùng để đẩy khỏi cột
+    public bool IsSolid => Data != null && Data.solid;
+    public float SolidRadius => (Data != null && Data.solidRadius > 0f) ? Data.solidRadius : BodyRadius;
+    private bool Pushable => Tier != EnemyTier.Standard;                     // Standard (cột) không bị cột đẩy
+
     private Transform target;
     private IAggroTarget targetInfo;
     private PlayerStats playerStats;                            // Người chơi: ứng viên mục tiêu và nguồn ATK
@@ -169,11 +181,19 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
 
         bodyRenderer = GetComponentInChildren<SpriteRenderer>();
         if (bodyRenderer != null) normalColor = bodyRenderer.color;
+
+        CircleCollider2D circle = GetComponent<CircleCollider2D>();
+        if (circle != null)
+        {
+            Vector3 s = transform.lossyScale;
+            BodyRadius = circle.radius * Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.y));
+        }
     }
 
     // Không thêm vào Active/Allies ở OnEnable: phe chỉ biết sau Init
     private void OnDisable()
     {
+        ObstacleField.Unregister(this);
         Active.Remove(this);
         Allies.Remove(this);
         aggro.Clear();                                           // Giữ AggroRegistry không lệch
@@ -187,6 +207,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
                      Faction faction = Faction.Enemy, int skillLevel = 0)
     {
         Summoner = null;
+        SummonSource = null;
         Data = data;
         Faction = faction;
 
@@ -195,6 +216,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
         Active.Remove(this);
         Allies.Remove(this);
         if (faction == Faction.Enemy) Active.Add(this); else Allies.Add(this);
+        if (data.solid) ObstacleField.Register(this); else ObstacleField.Unregister(this);
 
         Transform playerTransform = GameManager.Instance.Player;
         if (playerStats == null || playerStats.transform != playerTransform)
@@ -255,7 +277,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
         }
 
         retargetTimer -= Time.deltaTime;
-        bool lost = targetInfo == null || !targetInfo.IsAlive;
+        bool lost = !Data.solid && (targetInfo == null || !targetInfo.IsAlive);
         if (lost || retargetTimer <= 0f)
         {
             retargetTimer = RetargetInterval;
@@ -271,6 +293,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
     // Luật: aggro cao nhất, bằng nhau thì gần nhất.
     private void Retarget()
     {
+        if (Data.solid) { targetInfo = null; target = null; return; }          // Cột không đuổi, không đánh
         Vector2 pos = rb.position;
         float sight = Data.sightRange;
         float sightSqr = sight > 0f ? sight * sight : float.MaxValue;
@@ -343,6 +366,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
             rb.linearVelocity = Vector2.zero;
             return;
         }
+        if (Pushable && ObstacleField.Count > 0) ObstacleField.Depenetrate(rb, BodyRadius, Time.fixedDeltaTime);
         if (OverrideMovement) return;
         if (status.TryGetForcedVelocity(out Vector2 forced))
         {
@@ -376,10 +400,15 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
         Move(toTarget.normalized * Data.moveSpeed * Debuffs.SpeedMultiplier);   // Slow
     }
 
-    // Đặt vận tốc nhưng không cho vượt biên bản đồ (đẩy lùi, đuổi theo đều đi qua đây)
+    // Đặt vận tốc nhưng không cho vượt biên bản đồ và không đâm xuyên cột (đẩy lùi, đuổi theo đều đi qua đây)
     private void Move(Vector2 velocity)
     {
-        rb.linearVelocity = MapArea.ConstrainVelocity(rb.position, velocity, Time.fixedDeltaTime, EdgeMargin);
+        velocity = MapArea.ConstrainVelocity(rb.position, velocity, Time.fixedDeltaTime, EdgeMargin);
+
+        if (Pushable && ObstacleField.Count > 0)
+            velocity = ObstacleField.ConstrainVelocity(rb.position, velocity, Time.fixedDeltaTime, BodyRadius);
+
+        rb.linearVelocity = velocity;
     }
 
     public void TeleportTo(Vector2 position)
@@ -416,7 +445,7 @@ public class EnemyBase : MonoBehaviour, ISkillOwner, IDamageTarget
         try
         {
             UnitDied?.Invoke(this);
-            if (Faction == Faction.Enemy) EnemyKilled?.Invoke(this);   // Đồng minh chết: không điểm, không vật phẩm, không mana
+            if (Faction == Faction.Enemy && !Data.solid) EnemyKilled?.Invoke(this);   // Đồng minh và cột chết: không điểm, không vật phẩm, không mana
         }
         finally
         {

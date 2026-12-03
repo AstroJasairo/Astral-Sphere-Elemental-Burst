@@ -14,27 +14,168 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Soul
   element: 4
-  baseDamage: 10
-  cooldown: 0.1
-  targetRange: 8
-  projectilePrefab: {fileID: 0}
-  projectileSpeed: 12
-  projectileLifetime: 2
-  pierce: 0
-  chainRange: 3
-  burstInterval: 0
-  orbitSpeed: 150
-  orbitRadius: 2
-  hitInterval: 0.5
-  beamLength: 10
   isUnique: 0
-  tickInterval: 0.5
-  damageGrowthPerLevel: 0.2
-  icon: {fileID: 0}
-  description: "T\u1EA1o c\xE1c qu\u1EA3 c\u1EA7u linh h\u1ED3n bay xung quanh g\xE2y
-    s\xE1t th\u01B0\u01A1ng"
-  upgradeDescription: "T\u0103ng s\u1ED1 l\u01B0\u1EE3ng qu\u1EA3 c\u1EA7u"
   weaponPrefab: {fileID: 2717221103582620894, guid: 91c77cef4ebf59042bd4e2760da4f24b, type: 3}
+  icon: {fileID: 0}
+  description: Create soul orbs that orbit around, dealing Soul damage.
+  upgradeDescription: Increase the number of soul orbs
+  baseDamage: 15
+  cooldown: 0.1
+  targetRange: 0
+  projectilePrefab: {fileID: 0}
+  burstInterval: 0
+  projectileSpeed: 0
+  projectileLifetime: 0
+  pierce: 0
+  chainRange: 0
+  orbitSpeed: 180
+  orbitRadius: 1.5
+  hitInterval: 0.5
+  beamLength: 0
+  tickInterval: 0
+  passiveSkills: []
+  damageGrowthPerLevel: 0
+  levels:
+  - baseDamage: 10
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.5
+    coneAngle: 60
+    projectileCount: 1
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0.6
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 12
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.5
+    coneAngle: 60
+    projectileCount: 2
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0.6
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 14
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.5
+    coneAngle: 60
+    projectileCount: 3
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0.6
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 16
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.5
+    coneAngle: 60
+    projectileCount: 4
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0.6
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 18
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.5
+    coneAngle: 60
+    projectileCount: 5
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0.6
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
   fireCue:
     label: 
     clips: []
@@ -42,54 +183,3 @@ MonoBehaviour:
     pitchRange: {x: 0.95, y: 1.05}
     minInterval: 0.05
     category: 1
-  levels:
-  - baseDamage: 10
-    projectileCount: 1
-    radius: 1.5
-    explosionRadius: 0
-    chainTargets: 0
-    coneAngle: 60
-    knockbackDistance: 0
-    beamWidth: 0.6
-    rootDuration: 0
-    duration: 0
-  - baseDamage: 12
-    projectileCount: 2
-    radius: 1.5
-    explosionRadius: 0
-    chainTargets: 0
-    coneAngle: 60
-    knockbackDistance: 0
-    beamWidth: 0.6
-    rootDuration: 0
-    duration: 0
-  - baseDamage: 14
-    projectileCount: 3
-    radius: 1.5
-    explosionRadius: 0
-    chainTargets: 0
-    coneAngle: 60
-    knockbackDistance: 0
-    beamWidth: 0.6
-    rootDuration: 0
-    duration: 0
-  - baseDamage: 16
-    projectileCount: 4
-    radius: 1.5
-    explosionRadius: 0
-    chainTargets: 0
-    coneAngle: 60
-    knockbackDistance: 0
-    beamWidth: 0.6
-    rootDuration: 0
-    duration: 0
-  - baseDamage: 18
-    projectileCount: 5
-    radius: 1.5
-    explosionRadius: 0
-    chainTargets: 0
-    coneAngle: 60
-    knockbackDistance: 0
-    beamWidth: 0.6
-    rootDuration: 0
-    duration: 0

@@ -88,6 +88,7 @@ public class QueensConquestEffect : ActiveSkillEffect
 
         foreach (EnemyBase enemy in EnemyBase.Active)     // HashSet: không sinh rác
         {
+            if (enemy.Data.solid) continue;
             if (((Vector2)enemy.transform.position - center).sqrMagnitude > sqr) continue;
             enemy.Debuffs.ApplyAura(moveSlow, attackSlow, dealtReduction, takenIncrease, Linger);
         }

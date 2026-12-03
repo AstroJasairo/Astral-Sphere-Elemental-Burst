@@ -151,7 +151,7 @@ public class BuffHudView : MonoBehaviour
     // Skill chủ động đang hiệu lực: một icon xanh dương, dù skill có buff chỉ số hay không
     private void UpdateActiveEffectIcon(SkillSystem skills)
     {
-        bool show = skills.HasActive && skills.IsEffectActive;
+        bool show = skills.HasActive && skills.IsEffectActive && skills.ActiveData.showEffectIcon;
 
         if (show)
         {

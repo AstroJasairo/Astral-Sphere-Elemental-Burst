@@ -9,6 +9,10 @@ public class PlayerController : MonoBehaviour
     private PlayerStats stats;
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    public Vector2 LastMoveDirection { get; private set; } = Vector2.up;   // Hướng di chuyển gần nhất (skill Nham trụ đặt cột phía trước khi không có quái)
+
+    [Tooltip("Bán kính thân dùng để tính va chạm với cột đá (collider người chơi chỉ 0.1 nên cần số riêng)")]
+    [SerializeField] private float bodyRadius = 0.3f;
 
     private const float EdgeMargin = 0.4f;
 
@@ -36,15 +40,24 @@ public class PlayerController : MonoBehaviour
             moveInput = new Vector2(x, y).normalized;
         }
 #endif
+        if (moveInput.sqrMagnitude > 0.01f) LastMoveDirection = moveInput.normalized;
     }
 
     // Di chuyển vật lý đặt trong FixedUpdate để mượt và ổn định
     private void FixedUpdate()
     {
+        float dt = Time.fixedDeltaTime;
         Vector2 velocity = moveInput * stats.MoveSpeed;
 
         // Chạm biên thì chỉ mất thành phần đi ra ngoài: nhân vật trượt dọc tường
-        velocity = MapArea.ConstrainVelocity(rb.position, velocity, Time.fixedDeltaTime, EdgeMargin);
+        velocity = MapArea.ConstrainVelocity(rb.position, velocity, dt, EdgeMargin);
+
+        // Cột đá: đẩy ra nếu đang lún, và trượt quanh cột thay vì đâm xuyên
+        if (ObstacleField.Count > 0)
+        {
+            ObstacleField.Depenetrate(rb, bodyRadius, dt);
+            velocity = ObstacleField.ConstrainVelocity(rb.position, velocity, dt, bodyRadius);
+        }
 
         rb.linearVelocity = velocity;                    // Unity 6 dùng linearVelocity
     }

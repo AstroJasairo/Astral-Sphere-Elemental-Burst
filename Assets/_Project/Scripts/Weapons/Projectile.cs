@@ -52,8 +52,11 @@ public class Projectile : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (hitsLeft <= 0) return;
-        // Đồng minh nằm ở layer Ally (va chạm với đạn người chơi để cột chặn đạn ở 14C): đạn bay qua, không gây sát thương
-        if (other.TryGetComponent(out EnemyBase unit) && unit.Faction == Faction.Player) return;
+        if (other.TryGetComponent(out EnemyBase unit) && unit.Faction == Faction.Player)
+        {
+            if (unit.IsSolid) Despawn();                     // Cột phe người chơi chặn đạn của chính người chơi: biến mất, không sát thương, không nổ
+            return;                                          // Đồng minh thường: đạn bay qua
+        }
         if (!other.TryGetComponent(out HealthSystem hp)) return;
 
         if (explosionRadius > 0f)

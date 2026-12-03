@@ -15,6 +15,12 @@ public class EnemyData : ScriptableObject
     public EnemyTier EffectiveTier => (isBoss && tier < EnemyTier.MiniBoss) ? EnemyTier.Boss : tier;
     public GameObject prefab;      // Prefab của quái (đi kèm dữ liệu)
 
+    [Header("Vật cản (Cột đá)")]
+    [Tooltip("Bật: đơn vị là vật cản cứng. Đẩy mọi đối tượng KHÔNG phải Standard ra khỏi nó và chặn đạn của phe nó. Không phát EnemyKilled khi chết")]
+    public bool solid = false;
+    [Tooltip("Bán kính vật cản. 0 = tự lấy từ CircleCollider2D của prefab (đã nhân scale)")]
+    public float solidRadius = 0f;
+
     [Header("Kỹ năng dạng module (dùng được cho MỌI bậc kẻ địch)")]
     [Tooltip("Kỹ năng thi triển: Sét đánh, Lao tới, Cào... (có hồi chiêu hoặc một lần)")]
     public List<BossSkillData> activeModules = new List<BossSkillData>();

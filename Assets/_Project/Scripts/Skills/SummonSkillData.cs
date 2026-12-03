@@ -14,6 +14,8 @@ public class SummonEntry
 {
     public EnemyData enemy;                  // Quái được gọi (Elite, quái thường...). KHÔNG dùng BOSS (isBoss)
     [Min(1)] public int count = 1;           // Số con mỗi lần triệu hồi
+    [Tooltip("Lớn hơn 0: HP của đơn vị được gọi (ghi đè baseHp, không nhân hệ số độ khó). Dùng cho Cột đá: 200/400/... theo cấp")]
+    public float hpOverride = 0f;
 }
 
 // Triệu hồi: hiện vòng cảnh báo quanh người triệu hồi, hết giờ thì quái xuất hiện trong vòng.
@@ -39,6 +41,8 @@ public class SummonSkillData : BossSkillData
 
     [Tooltip("Bật: người triệu hồi đứng yên trong lúc vòng triệu hồi chạy")]
     public bool standStillWhileCasting = true;
+    [Tooltip("Bật: hiện vòng triệu hồi (vòng cảnh báo) khi gọi. Tắt: vẫn chờ Cast Time nhưng không vẽ vòng")]
+    public bool showZone = false;
 
     [Header("Độ mạnh của quái được gọi")]
     [Tooltip("Bật: quái được gọi nhận hệ số máu/sát thương/DEF theo thời gian của màn như quái thường. Tắt: hệ số 1 như BOSS")]
@@ -55,7 +59,7 @@ public class SummonSkillData : BossSkillData
     public override BossSkillRuntime CreateRuntime(EnemyBase enemy, int level)
     {
         SummonLevel l = Pick(levels, level);
-        return l == null ? null : new SummonRuntime(enemy, this, l);
+        return l == null ? null : new SummonRuntime(enemy, this, l, level);
     }
 
     private void Reset() { exclusive = true; pausedWhileOthersExecute = false; }
@@ -73,14 +77,18 @@ public class SummonRuntime : BossSkillRuntime
     private readonly SummonSkillData data;
     private readonly SummonSkillData.SummonLevel level;
     private readonly Action<Telegraph> summoned;         // Lưu sẵn: không sinh rác mỗi lần thi triển
+    private readonly int skillLevel;                 // Cấp skill triệu hồi: truyền cho kỹ năng module của đơn vị được gọi (cột nhận cấp Nổi bật)
 
+    private float castTimer;                                     // Chờ Cast Time khi không vẽ vòng
+    private bool useTelegraph;
     private int pending;                                 // Số lượt triệu hồi đang chờ (chế độ HpThreshold)
     private int nextThreshold;                           // Mốc máu kế tiếp chưa kích hoạt
 
-    public SummonRuntime(EnemyBase enemy, SummonSkillData data, SummonSkillData.SummonLevel level) : base(enemy, data)
+    public SummonRuntime(EnemyBase enemy, SummonSkillData data, SummonSkillData.SummonLevel level, int skillLevel) : base(enemy, data)
     {
         this.data = data;
         this.level = level;
+        this.skillLevel = skillLevel;
         summoned = OnSummoned;
     }
 
@@ -100,7 +108,16 @@ public class SummonRuntime : BossSkillRuntime
 
     public override void Tick(float scaledDt, float rawDt, bool paused, bool canStart)
     {
-        if (Phase != BossCastPhase.Idle) return;                      // Đang gồng: chờ telegraph
+        if (Phase == BossCastPhase.Warning)
+        {
+            if (!useTelegraph)                                       // Không có vòng: tự đếm giờ
+            {
+                castTimer -= scaledDt;                               // Đã nhân tốc độ tấn công: Tê cóng làm chậm
+                if (castTimer <= 0f) OnSummoned(null);
+            }
+            return;                                                  // Có vòng: chờ telegraph gọi OnSummoned
+        }
+        if (Phase != BossCastPhase.Idle) return;
 
         if (data.trigger == SummonTrigger.Timed)
         {
@@ -141,10 +158,18 @@ public class SummonRuntime : BossSkillRuntime
             enemy.Body.linearVelocity = Vector2.zero;
         }
 
-        // Vòng cảnh báo = vòng triệu hồi (damage 0). Hết giờ thì OnSummoned sinh quái
-        float duration = Mathf.Max(0.05f, level.castTime) / enemy.AttackSpeedMultiplier;
-        TelegraphSpawner.Instance.SpawnCircle(enemy.transform.position, level.spawnRadius, duration, false, 0f,
-                                              summoned, enemy.Data.damageElement);
+        useTelegraph = data.showZone;
+        if (useTelegraph)
+        {
+            // Vòng cảnh báo = vòng triệu hồi (damage 0). Hết giờ thì OnSummoned sinh quái
+            float duration = Mathf.Max(0.05f, level.castTime) / enemy.AttackSpeedMultiplier;
+            TelegraphSpawner.Instance.SpawnCircle(enemy.transform.position, level.spawnRadius, duration, false, 0f,
+                                                  summoned, enemy.Data.damageElement);
+        }
+        else
+        {
+            castTimer = Mathf.Max(0.05f, level.castTime);
+        }
     }
 
     private void OnSummoned(Telegraph t)
@@ -190,7 +215,12 @@ public class SummonRuntime : BossSkillRuntime
 
                 GameObject go = PoolManager.Instance.Get(entry.enemy.prefab, pos, Quaternion.identity);
                 EnemyBase unit = go.GetComponent<EnemyBase>();
-                unit.Init(entry.enemy, hpMul, dmgMul, defMul);
+
+                // HP theo skill (cột đá) thì ghi đè, không thì dùng hệ số độ khó
+                float unitHpMul = (entry.hpOverride > 0f && entry.enemy.baseHp > 0f) ? entry.hpOverride / entry.enemy.baseHp : hpMul;
+
+                // Đơn vị được gọi cùng phe với người triệu hồi (đồng minh triệu hồi thì ra đồng minh)
+                unit.Init(entry.enemy, unitHpMul, dmgMul, defMul, enemy.Faction, skillLevel);
                 unit.Summoner = enemy;                                          // Đặt SAU Init (Init đặt lại về null)
                 alive++;
             }
@@ -200,8 +230,9 @@ public class SummonRuntime : BossSkillRuntime
     // Đếm quái do người này triệu hồi còn sống (chỉ chạy lúc triệu hồi nên duyệt cả tập là chấp nhận được)
     private int CountAlive()
     {
+        HashSet<EnemyBase> set = enemy.Faction == Faction.Enemy ? EnemyBase.Active : EnemyBase.Allies;
         int count = 0;
-        foreach (EnemyBase e in EnemyBase.Active)
+        foreach (EnemyBase e in set)
             if (e.Summoner == enemy && !e.Health.IsDead) count++;
         return count;
     }

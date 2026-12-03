@@ -213,7 +213,7 @@ public class EnemySpawner : MonoBehaviour
         foreach (EnemyBase enemy in EnemyBase.Active)
         {
             // Không bao giờ tái sử dụng BOSS, Mini Boss trở lên, hay quái do skill triệu hồi (đang gắn với người triệu hồi)
-            if (enemy.Data.isBoss || enemy.Tier >= EnemyTier.MiniBoss || enemy.Summoner != null) continue;
+            if (enemy.Data.isBoss || enemy.Tier >= EnemyTier.MiniBoss || enemy.Summoner != null || enemy.Data.solid) continue;
 
             if ((enemy.transform.position - playerPos).sqrMagnitude > minSqr)
             {

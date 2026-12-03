@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce4d8e1ca9032e041af0d9fea07b9588, type: 3}
+  m_Name: WeaponData_Fire
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Fire
+  element: 1
+  isUnique: 0
+  weaponPrefab: {fileID: 5115811615392275794, guid: 78a9ce67cb506af4c8522e664fb0027b, type: 3}
+  icon: {fileID: 0}
+  description: Continuously deals Fire damage to nearby enemies
+  upgradeDescription: Expand the damage-dealing area
+  baseDamage: 2
+  cooldown: 0.5
+  targetRange: 0
+  projectilePrefab: {fileID: 0}
+  burstInterval: 0
+  projectileSpeed: 0
+  projectileLifetime: 0
+  pierce: 0
+  chainRange: 0
+  orbitSpeed: 0
+  orbitRadius: 0
+  hitInterval: 0
+  beamLength: 0
+  tickInterval: 0
+  passiveSkills: []
+  damageGrowthPerLevel: 0
+  levels:
+  - baseDamage: 2
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.2
+    coneAngle: 0
+    projectileCount: 0
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 2.5
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.4
+    coneAngle: 0
+    projectileCount: 0
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 3
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.6
+    coneAngle: 0
+    projectileCount: 0
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 3.5
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 1.8
+    coneAngle: 0
+    projectileCount: 0
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  - baseDamage: 4
+    cooldown: 0
+    targetRange: 0
+    explosionRadius: 0
+    innerRadius: 0
+    radius: 2
+    coneAngle: 0
+    projectileCount: 0
+    chainTargets: 0
+    knockbackDistance: 0
+    beamWidth: 0
+    rootDuration: 0
+    overridePierce: 0
+    pierce: 0
+    projectileSpeed: 0
+    projectileLifetime: 0
+    burstInterval: 0
+    spreadAngle: 0
+    chainRange: 0
+    orbitSpeed: 0
+    orbitRadius: 0
+    orbHitRadius: 0
+    hitInterval: 0
+    beamLength: 0
+    telegraphDuration: 0
+    existDuration: 0
+    tickInterval: 0
+    hitEffects: []
+  fireCue:
+    label: 
+    clips: []
+    volume: 1
+    pitchRange: {x: 0.95, y: 1.05}
+    minInterval: 0.05
+    category: 1
